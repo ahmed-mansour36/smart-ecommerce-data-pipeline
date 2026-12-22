@@ -61,12 +61,14 @@ def save_state(state):
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 def process_file(path, table_name, batch_size, state):
-    if Path(path).name in ["orders.csv", "products.csv"]:
-        df = pd.read_csv(path, sep=";")
-    elif path.endswith(".json"):
+    # The delimiter is detected, not assumed. The original Kaggle exports are
+    # semicolon-delimited and the files this repository generates are
+    # comma-delimited, so sep=None lets csv.Sniffer read either one. The python
+    # engine is what makes sniffing work; the default C engine ignores sep=None.
+    if path.endswith(".json"):
         df = pd.read_json(path)
     else:
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, sep=None, engine="python")
 
     date_cols = [
         col for col in df.columns
