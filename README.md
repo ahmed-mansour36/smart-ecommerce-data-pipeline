@@ -55,7 +55,7 @@ flowchart LR
     F --> G
     G --> H
     G --> I
-    F -. 5-minute schedule .-> J
+    D -. 5-minute schedule .-> J
 
     classDef src fill:#152A45,stroke:#3A5F8C,color:#DCE8F5
     classDef prep fill:#1D3A5C,stroke:#3A5F8C,color:#E3ECF7
