@@ -17,11 +17,18 @@ Two scripts: one builds the dataset, one loads it into SQL Server. Both are the 
 
 Then the warehouse: `sql/02_dwh_schema.sql`, then `sql/03_load_dim_payments.sql`, then the Talend jobs. The whole order is in the main README.
 
+## Two mismatches between the two scripts
+
+Both come from the generator and the loader being written at different points, and neither is fatal once you know about it.
+
+1. **`carts.csv` versus `cart.csv`**, step 3 above.
+2. **Delimiters.** The loader reads `orders.csv` and `products.csv` with `sep=";"`, because the original Kaggle exports used semicolons. The generator writes every file with pandas defaults, so it writes those two with commas. Run the pair as they are and those two tables load as a single column. Fix it in either place: write them with `sep=";"` in `01`, or drop them from the semicolon branch in `02` (`if Path(path).name in ["orders.csv", "products.csv"]`).
+
 ## What to change before running
 
 - `DATA_DIR = r"C:\downloads\Final_Project_DEPI_dataset"` is the Windows path this was built against.
 - The `create_engine` call connects to `Final_Project_DEPI2` on `localhost` with `trusted_connection=yes`, a Windows login. On another machine, swap in your own driver, server and credentials.
-- `orders.csv` and `products.csv` are semicolon-delimited, and the loader reads those two with `sep=";"`. The rest are comma-delimited.
+- `orders.csv` and `products.csv` are semicolon-delimited in the original dataset, and the loader reads those two with `sep=";"`. The generator writes them comma-delimited, which is the second mismatch above.
 
 ## Not in this folder
 
