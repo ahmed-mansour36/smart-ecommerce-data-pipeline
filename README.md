@@ -36,15 +36,41 @@ DEPI capstone project, delivered December 2025 by a team of seven.
 
 ```mermaid
 flowchart LR
-    A["Kaggle e-commerce CSVs"] --> D
-    B["Python Faker<br/>generated rows"] --> D
-    C["Currency API<br/>EUR and EGP prices"] --> D
-    D["Python<br/>cleaning and validation"] --> E[("SQL Server<br/>source DB<br/>11 tables")]
-    E --> F["Talend<br/>8 ETL jobs"]
-    F --> G[("SQL Server<br/>data warehouse<br/>galaxy schema")]
-    G --> H["Power BI<br/>KPI dashboards"]
-    G --> I["Python models<br/>sales forecast<br/>demand classification"]
-    F -.-> J["Airflow in Docker<br/>5-minute schedule"]
+    subgraph SRC["Sources"]
+        direction TB
+        A["Kaggle e-commerce CSVs"]
+        B["Python Faker<br/>generated rows"]
+        C["Currency API<br/>EUR and EGP prices"]
+    end
+    D["Python<br/>cleaning and validation"]
+    E[("SQL Server<br/>source DB<br/>11 tables")]
+    F["Talend<br/>8 ETL jobs"]
+    G[("SQL Server<br/>data warehouse<br/>galaxy schema")]
+    H["Power BI<br/>KPI dashboards"]
+    I["Python models<br/>sales forecast<br/>demand classification"]
+    J["Airflow in Docker<br/>5-minute schedule"]
+
+    SRC --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    G --> I
+    F -. 5-minute schedule .-> J
+
+    classDef src fill:#152A45,stroke:#3A5F8C,color:#DCE8F5
+    classDef prep fill:#1D3A5C,stroke:#3A5F8C,color:#E3ECF7
+    classDef db fill:#0E3A38,stroke:#2DD3BE,color:#DFF6F2
+    classDef etl fill:#24344E,stroke:#5B7FA8,color:#E6EEF8
+    classDef out fill:#2DD3BE,stroke:#1C9E90,color:#07222A
+    classDef sched fill:#123A46,stroke:#2DD3BE,color:#CFEFEA
+
+    class A,B,C src
+    class D prep
+    class E,G db
+    class F etl
+    class H,I out
+    class J sched
 ```
 
 Two more layers sit outside the core flow: the Airflow DAGs in Docker re-run the load every five minutes, and the whole pipeline was also deployed on Azure Data Factory with bronze, silver and gold layers.
