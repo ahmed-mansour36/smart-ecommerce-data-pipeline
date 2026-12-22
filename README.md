@@ -36,16 +36,16 @@ DEPI capstone project, delivered December 2025 by a team of seven.
 
 ```mermaid
 flowchart LR
-    A["Kaggle<br/>e-commerce CSVs"]
-    B["Python Faker<br/>generated rows"]
-    C["Currency API<br/>EUR and EGP prices"]
-    D["Python<br/>cleaning and validation"]
-    E[("SQL Server<br/>source DB<br/>11 tables")]
-    F["Talend<br/>8 ETL jobs"]
-    G[("SQL Server<br/>data warehouse<br/>galaxy schema")]
-    H["Power BI<br/>dashboards"]
-    I["Python models<br/>forecasting and<br/>classification"]
-    J["Airflow in Docker"]
+    A["📦 Kaggle<br/>e-commerce CSVs"]
+    B["📦 Python Faker<br/>generated rows"]
+    C["🌐 Currency API<br/>EUR and EGP prices"]
+    D["⚙️ Python<br/>cleaning and validation"]
+    E[("🖥️ SQL Server<br/>source DB<br/>11 tables")]
+    F["⚙️ Talend<br/>8 ETL jobs"]
+    G[("🗄️ SQL Server<br/>data warehouse<br/>galaxy schema")]
+    H["📈 Power BI<br/>dashboards"]
+    I["🧠 Python models<br/>forecasting and<br/>classification"]
+    J["🤖 Airflow in Docker"]
 
     A --> D
     B --> D
@@ -130,11 +130,7 @@ The pipeline runs every five minutes. Airflow schedules it: the four dimension j
 
 The DAG here is the orchestration layer for the pipeline: it treats the eight Talend jobs as its units of work and puts a schedule, retries and a run history around them. It can also run the master job instead of the seven, which is the orchestration the project itself used; the two modes are exclusive so no fact table is loaded twice.
 
-| File | What it is |
-|---|---|
-| [`airflow/dags/ecommerce_pipeline_dag.py`](airflow/dags/ecommerce_pipeline_dag.py) | The DAG: four dimension tasks, then three fact tasks, with the master job as an alternative run mode |
-| [`airflow/docker-compose.yaml`](airflow/docker-compose.yaml) | Airflow 2.10 with a Postgres metadata database, the DAGs folder and the built Talend jobs mounted |
-| [`airflow/README.md`](airflow/README.md) | How to start it, the environment variables it reads, what each task does, and what goes wrong first |
+The three files are listed once, in [What is in this repository](#what-is-in-this-repository): the DAG itself, the Compose file that runs Airflow 2.10 with a Postgres metadata database and the built Talend jobs mounted, and an `airflow/README.md` that covers starting it, the environment variables it reads, what each task does, and what goes wrong first.
 
 ## What is in this repository
 
