@@ -1,7 +1,7 @@
 """Generate the synthetic e-commerce dataset for the Smart E-Commerce Data Pipeline.
 
 Builds eleven CSV files with Faker, numpy and random: customers, categories,
-products, addresses, orders, order_items, payments, shipping, reviews, carts
+products, addresses, orders, order_items, payments, shipping, reviews, cart
 and cart_items. Every generator is seeded at 42, so a run is reproducible.
 
 The files are written into the current working directory, one CSV per table.
@@ -184,7 +184,7 @@ tables = {
     "payments": payments,
     "shipping": shipping,
     "reviews": reviews,
-    "carts": carts,
+    "cart": carts,
     "cart_items": cart_items
 }
 
