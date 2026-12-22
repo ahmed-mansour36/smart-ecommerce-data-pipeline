@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data: source CSVs and generated files stay out of the repo
+*.csv
+*.xlsx
+data/
+raw/
+generated/
+
+# Power BI and Office temporary files
+*.pbix~
+~$*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
