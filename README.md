@@ -36,16 +36,16 @@ DEPI capstone project, delivered December 2025 by a team of seven.
 
 ```mermaid
 flowchart LR
-    A["Kaggle e-commerce CSVs"]
+    A["Kaggle<br/>e-commerce CSVs"]
     B["Python Faker<br/>generated rows"]
     C["Currency API<br/>EUR and EGP prices"]
     D["Python<br/>cleaning and validation"]
     E[("SQL Server<br/>source DB<br/>11 tables")]
     F["Talend<br/>8 ETL jobs"]
     G[("SQL Server<br/>data warehouse<br/>galaxy schema")]
-    H["Power BI<br/>KPI dashboards"]
-    I["Python models<br/>sales forecast<br/>demand classification"]
-    J["Airflow in Docker<br/>5-minute schedule"]
+    H["Power BI<br/>dashboards"]
+    I["Python models<br/>forecasting and<br/>classification"]
+    J["Airflow in Docker"]
 
     A --> D
     B --> D
