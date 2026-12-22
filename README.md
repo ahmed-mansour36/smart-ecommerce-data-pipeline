@@ -36,12 +36,9 @@ DEPI capstone project, delivered December 2025 by a team of seven.
 
 ```mermaid
 flowchart LR
-    subgraph SRC["Sources"]
-        direction TB
-        A["Kaggle e-commerce CSVs"]
-        B["Python Faker<br/>generated rows"]
-        C["Currency API<br/>EUR and EGP prices"]
-    end
+    A["Kaggle e-commerce CSVs"]
+    B["Python Faker<br/>generated rows"]
+    C["Currency API<br/>EUR and EGP prices"]
     D["Python<br/>cleaning and validation"]
     E[("SQL Server<br/>source DB<br/>11 tables")]
     F["Talend<br/>8 ETL jobs"]
@@ -50,7 +47,9 @@ flowchart LR
     I["Python models<br/>sales forecast<br/>demand classification"]
     J["Airflow in Docker<br/>5-minute schedule"]
 
-    SRC --> D
+    A --> D
+    B --> D
+    C --> D
     D --> E
     E --> F
     F --> G
