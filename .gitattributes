@@ -1,0 +1,12 @@
+# Language statistics on the repository page.
+
+# The SQL here is T-SQL written for SQL Server. Label it SQL so the bar reads
+# as the language, not as one dialect of it.
+*.sql linguist-language=SQL
+
+# Count the Python that generates the dataset and loads it.
+*.py linguist-detectable=true
+
+# Data and documents are not source code.
+*.csv linguist-detectable=false
+*.pdf linguist-documentation
